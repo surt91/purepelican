@@ -17,15 +17,7 @@
         <script type="text/javascript" src="/theme/js/trans_de.js"></script>
     {% endif %}
 
-    {% assets filters="rjsmin", output="js/search.min.js",
-            "js/lunr.js",
-            "js/lunr.stemmer.support.js",
-            "js/lunr.multi.js",
-            "js/lunr.de.js",
-            "js/lunr-search-result.js"
-    %}
-        <script src="/{{ ASSET_URL }}"></script>
-    {% endassets %}
+    <script src="/theme/js/search.min.js"></script>
 {% endblock script %}
 
 {% block content %}

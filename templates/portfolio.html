@@ -24,10 +24,5 @@
 
 {% block script %}
     {{ super() }}
-    {% assets filters="rjsmin", output="js/portfolio.min.js",
-        "js/lang.js",
-        "js/timeline.js"
-    %}
-        <script src="/{{ ASSET_URL }}"></script>
-    {% endassets %}
+    <script src="/theme/js/portfolio.min.js"></script>
 {% endblock script %}

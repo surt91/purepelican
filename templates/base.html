@@ -57,14 +57,7 @@
     {% endif %}
 
     {% block head_links %}
-        {% assets filters="cssmin", output="css/main.css",
-            "css/pure-min.css",
-            "css/grids-responsive-min.css",
-            "css/fontawesome.min.css",
-            "css/academicons.css"
-        %}
-            <link rel="stylesheet" type="text/css" href="/{{ ASSET_URL }}">
-        {% endassets %}
+        <link rel="stylesheet" type="text/css" href="/theme/css/main.css">
         <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
 
         {# MathJax is large, only load it if there is something to render #}
@@ -161,12 +154,7 @@
 </div>
 
 {% block script %}
-    {% assets filters="rjsmin", output="js/cthulhu.min.js",
-            "fx/rythm.js",
-            "fx/totally_serious_script.js"
-    %}
-        <script src="/{{ ASSET_URL }}" async></script>
-    {% endassets %}
+    <script src="/theme/js/cthulhu.min.js" async></script>
     {% if not SINGLE_PAGE %}
     <script src="/theme/js/unregister_service_worker.js" async></script>
     {% endif %}
