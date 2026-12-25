@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    {% import '_includes/publications.html' as p with context %}
+    {% import '_includes/timeline.html' as t with context %}
+
+    {% for article in articles %}
+        <div class="post-content">
+            {{ article.content }}
+        </div>
+    {% endfor %}
+
+    <h2>{% trans %}Publications{% endtrans %}</h2>
+    {{ p.publications(publication_details, DOCUMENTS) }}
+
+    {% if preprint_details %}
+    <h2>{% trans %}Preprints{% endtrans %}</h2>
+    {{ p.preprints(preprint_details, DOCUMENTS, publication_details|length + 1) }}
+    {% endif %}
+
+    <h2>{% trans %}Timeline{% endtrans %}{{ t.settings() }}</h2>
+    {{ t.timeline(EVENTS, DOCUMENTS) }}
+{% endblock %}
+
+{% block script %}
+    {{ super() }}
+    {% assets filters="rjsmin", output="js/portfolio.min.js",
+        "js/lang.js",
+        "js/timeline.js"
+    %}
+        <script src="/{{ ASSET_URL }}"></script>
+    {% endassets %}
+{% endblock script %}

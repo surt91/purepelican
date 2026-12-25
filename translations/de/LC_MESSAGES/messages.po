@@ -1,0 +1,205 @@
+msgid ""
+msgstr ""
+"Language: de\n"
+"Plural-Forms: nplurals=2; plural=(n > 1)\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=utf-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "This site does not exist."
+msgstr "Diese Seite existiert nicht."
+
+msgid "File not found"
+msgstr "Seite nicht gefunden"
+
+msgid "Publications"
+msgstr "Veröffentlichungen"
+
+msgid "Preprints"
+msgstr "Preprints"
+
+msgid "Timeline"
+msgstr "Aktivitäten"
+
+msgid "Related"
+msgstr "Weitere"
+
+msgid "Thesis"
+msgstr "Abschlussarbeit"
+
+msgid "Talk"
+msgstr "Vortrag"
+
+msgid "Poster"
+msgstr "Poster"
+
+msgid "Video"
+msgstr ""
+
+msgid "Download"
+msgstr "Herunterladen"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "Code"
+msgstr "Code"
+
+msgid "View"
+msgstr "Ansehen"
+
+msgid "Graduation"
+msgstr "Abschluss"
+
+msgid "Conference"
+msgstr "Konferenz"
+
+msgid "Summer school"
+msgstr "Sommerakademie"
+
+msgid "Research visit"
+msgstr "Forschungsbesuch"
+
+msgid "Work"
+msgstr "Arbeit"
+
+msgid "Teaching"
+msgstr "Lehre"
+
+msgid "Prize"
+msgstr "Preis"
+
+msgid "Media"
+msgstr "Medien"
+
+msgid "Organization"
+msgstr "Organisation"
+
+msgid "Lab course"
+msgstr "Laborpraktikum"
+
+msgid "Tutorial"
+msgstr "Tutorium"
+
+msgid "Lecture"
+msgstr "Vorlesung"
+
+msgid "Guest lecture"
+msgstr "Gastvortrag"
+
+msgid "Germany"
+msgstr "Deutschland"
+
+msgid "France"
+msgstr "Frankreich"
+
+msgid "Italy"
+msgstr "Italien"
+
+msgid "United States"
+msgstr "Vereinigte Staaten"
+
+msgid "Contracts for research focused jobs."
+msgstr "Wissenschaftliche Berufe."
+
+msgid "Visiting a research facility for at least one month."
+msgstr "Besuche von wissenschaftlichen Einrichtungen über mindestens einen Monat."
+
+msgid "Graduation with an academic degree."
+msgstr "Erlangung eines wissenschaftlichen Abschlusses."
+
+msgid "International conferences with parallel sessions."
+msgstr "Internationale Konferenzen mit parallelen Veranstaltungen."
+
+msgid "Small conferences without parallel sessions."
+msgstr "Kleine Konferenzen ohne parallele Veranstaltungen."
+
+msgid "Participant of a summer school."
+msgstr "Teilnahme an einer Sommerakademie."
+
+msgid "Any kind of teaching at a university."
+msgstr "Jegliche universitäre Lehre."
+
+msgid "Prizes and stipends."
+msgstr "Preise und Stipendien."
+
+msgid "Co-supervision Bachelor thesis"
+msgstr "Co-Betreuung eines Bachelor-Studenten"
+
+msgid "Co-supervision Master thesis"
+msgstr "Co-Betreuung eines Master-Studenten"
+
+msgid "authors ordered alphabetically"
+msgstr "Autoren alphabetisch geordnet"
+
+msgid "Supplementary"
+msgstr "Zusatzmaterial"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Data"
+msgstr "Daten"
+
+msgid "All Categories"
+msgstr "Alle Kategorien"
+
+msgid "All Tags"
+msgstr "Alle Tags"
+
+msgid "Apparently this page does not exist. Maybe a search will help?"
+msgstr "Anscheinend existiert diese Seite nicht. Vielleicht hilft Ihnen die Suche?"
+
+msgid "Archive"
+msgstr "Archiv"
+
+msgid "Articles by"
+msgstr "Beiträge von"
+
+msgid "Categories"
+msgstr "Kategorien"
+
+msgid "Categories of"
+msgstr "Kategorien von"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Complete Archive of"
+msgstr "Vollständiges Archiv von"
+
+msgid "Find a Tag"
+msgstr "Finde einen Tag"
+
+msgid "Newer"
+msgstr "Neuer"
+
+msgid "Newest Articles"
+msgstr "Neuste Einträge"
+
+msgid "Older"
+msgstr "Älter"
+
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+msgid "Recommended Article"
+msgstr "Vorgeschlagener Eintrag"
+
+msgid "Search"
+msgstr "Suche"
+
+msgid "Search results"
+msgstr "Suchergebnisse"
+
+msgid "Tag"
+msgstr "Tag"
+
+msgid "Tags"
+msgstr "Tags"
+
+msgid "This page does not exist on"
+msgstr "Diese Seite existiert nicht auf"
+
+msgid "by"
+msgstr "von"

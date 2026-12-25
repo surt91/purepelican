@@ -17,7 +17,7 @@ $break-smallest: 35.5em;
 
 $colors: (
     post: #333,
-    link: #3d92c9,
+    link: #2878a8,
     title: #333,
     sectiontitle: #444,
     subtitle: #6F6F6F,
@@ -73,10 +73,13 @@ $colors-dark: (
 @import 'images';       // loads images by first loading a thumbnail
 @import 'fira';         // Fira Code font
 @import 'merriweather'; // Merriweather font
+@import 'icons';        // Font Awesome and Academicons
 @import 'highlight';    // one light/dark syntax highlighting (from atom)
 
 @import 'lists';
 @import 'post';
+@import 'publications';
+@import 'timeline';
 
 * {
     -webkit-box-sizing: border-box;
@@ -93,6 +96,12 @@ $colors-dark: (
 // always show scrollbar for consistent width
 html {
     overflow-y: scroll;
+}
+
+// do not jump, if entries of the timeline are hidden
+html.single-page {
+    height: auto;
+    padding-bottom: 95vh;
 }
 
 body {
@@ -214,6 +223,11 @@ a {
 a:hover,
 a:focus {
     text-decoration: underline;
+}
+
+a.link-nohighlight {
+    text-decoration: none;
+    color: inherit;
 }
 
 .title a {

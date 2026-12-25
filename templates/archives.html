@@ -1,15 +1,15 @@
 {% extends 'base.html' %}
 
 {% block title %}
-{% trans %}Archiv{% endtrans %} · {{ super() }}
+{% trans %}Archive{% endtrans %} · {{ super() }}
 {%- endblock title %}
 
 {% block head_description %}
-{% trans %}Vollständiges Archiv von{% endtrans %} {{ SITENAME|striptags|e }}.
+{% trans %}Complete Archive of{% endtrans %} {{ SITENAME|striptags|e }}.
 {%- endblock head_description %}
 
 {% block content %}
-    <h2 class="title"><a href="{{ SITEURL }}/archives.html">{% trans %}Archiv{% endtrans %}</a></h2>
+    <h2 class="title"><a href="{{ SITEURL }}/archives.html">{% trans %}Archive{% endtrans %}</a></h2>
 
     {% set years = {} %}
     {% set count = {} %}

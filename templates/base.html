@@ -1,5 +1,14 @@
 <!DOCTYPE html>
-<html lang="{{ DEFAULT_LANG }}">
+<html lang="{{ DEFAULT_LANG }}"{% if SINGLE_PAGE %} class="single-page"{% endif %}>
+{# Which languages does the current page exist in? Only translated articles
+   (translations share the same slug) and the static overview pages, but not,
+   e.g., tags or the later pages of the paginated index #}
+{% set is_translated = lang_siteurls and (
+    (article and article.translations)
+    or (not article and output_file in (
+        ['index.html'] if SINGLE_PAGE else ['index.html', 'tags.html', 'categories.html', 'archives.html', 'search.html']))
+) %}
+{% set translated_path = output_file if is_translated and output_file != 'index.html' else '' %}
 <head>
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
@@ -40,32 +49,32 @@
         {% endif %}
     {% endblock %}
 
-    {# only announce pages which do exist in every language: translated articles
-       (translations share the same slug) and the static overview pages, but not,
-       e.g., tags or the later pages of the paginated index #}
-    {% if lang_siteurls and (
-        (article and article.translations)
-        or (not article and output_file in ['index.html', 'tags.html', 'categories.html', 'archives.html'])
-    ) %}
-        {% set path = output_file if output_file != 'index.html' else '' %}
+    {% if is_translated and output_file != 'search.html' %}
         {% for lang, url in lang_siteurls.items() %}
-        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/{{ path }}">
+        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/{{ translated_path }}">
         {% endfor %}
-        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/{{ path }}">
+        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/{{ translated_path }}">
     {% endif %}
 
     {% block head_links %}
         {% assets filters="cssmin", output="css/main.css",
             "css/pure-min.css",
-            "css/grids-responsive-min.css"
+            "css/grids-responsive-min.css",
+            "css/fontawesome.min.css",
+            "css/academicons.css"
         %}
             <link rel="stylesheet" type="text/css" href="/{{ ASSET_URL }}">
         {% endassets %}
         <link rel="stylesheet" type="text/css" href="/theme/css/blog.css">
 
+        {# MathJax is large, only load it if there is something to render #}
+        {% set ns = namespace(math=false) %}
+        {% for a in ([article] if article else (articles_page.object_list if articles_page else [])) %}
+            {% if 'class="math"' in a.content %}{% set ns.math = true %}{% endif %}
+        {% endfor %}
+        {% if ns.math %}
         <script src="/theme/js/mathjax-config.js" async></script>
-
-        <script async src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/js/all.min.js" integrity="sha512-RXf+QSDCUQs5uwRKaDoXt55jygZZm2V++WUZduaU/Ui/9EGp3f/2KZVahFZBKGH0s774sd3HmrhUy+SgOFQLVQ==" crossorigin="anonymous" referrerpolicy="no-referrer" data-search-pseudo-elements></script>
+        {% endif %}
 
         <!-- Preload the other fonts early -->
         <link rel="prefetch" href="/theme/woff2/Merriweather-12ptRegular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
@@ -81,7 +90,6 @@
     {% include '_includes/feeds.html' %}
     {% endblock feed_links %}
 
-    {% include '_includes/analytics.html' %}
 </head>
 <body>
 
@@ -91,28 +99,33 @@
             <h1 class="brand-title"><a href="{{ SITEURL }}">{{ SITENAME }}</a></h1>
             {% if SITESUBTITLE %}<h2 class="brand-tagline">{{ SITESUBTITLE }}</h2>{% endif %}
 
+            {% macro language_buttons() %}
+                {% for lang, url in (extra_siteurls or {}).items() %}
+                    <a class="pure-button language-button" data-lang="{{ lang }}" hreflang="{{ lang }}" href="{{ url }}/{{ translated_path }}"><i class="fas fa-globe{{ '-europe' if SINGLE_PAGE and lang != 'en' else ('-americas' if SINGLE_PAGE) }}"></i> {{ lang }}</a>
+                {% endfor %}
+            {% endmacro %}
+
+            {% if not SINGLE_PAGE %}
             <nav class="nav">
                 <ul class="nav-list container">
-                    {% if extra_siteurls %}
-                        {% for lang, url in extra_siteurls.items() %}
-                        <li class="nav-item">
-                            <a class="pure-button{% if lang == DEFAULT_LANG %} active{% endif %}" href="{{ url }}/"><i class="fa fa-globe"></i> {{ lang }}</a>
-                        </li>
-                        {% endfor %}
-                    {% endif %}
+                    <li class="nav-item">{{ language_buttons() }}</li>
                     <li class="nav-item">
-                        <a class="pure-button" href="{{ SITEURL }}/categories.html">{% trans %}Kategorien{% endtrans %}</a>
+                        <a class="pure-button" href="{{ SITEURL }}/categories.html">{% trans %}Categories{% endtrans %}</a>
                     </li>
                     <li class="nav-item">
                         <a class="pure-button" href="{{ SITEURL }}/tags.html">{% trans %}Tags{% endtrans %}</a>
                     </li>
                     <li class="nav-item">
-                        <a class="pure-button" href="{{ SITEURL }}/archives.html">{% trans %}Archiv{% endtrans %}</a>
+                        <a class="pure-button" href="{{ SITEURL }}/archives.html">{% trans %}Archive{% endtrans %}</a>
                     </li>
                 </ul>
             </nav>
+            {% endif %}
 
             <div class="container">
+                {% if SINGLE_PAGE %}
+                <div class="nav-item">{{ language_buttons() }}</div>
+                {% endif %}
                 {% for entry in SOCIAL %}
                     {# handle links and no-links differently #}
                     {% if entry[1] %}
@@ -120,18 +133,20 @@
                             <i class="{% if entry|length > 2 %}{{ entry[2] }}{% else %}fab fa-{{ entry[0]|lower }}{% endif %} sidebar-social-links"></i>
                         </a>
                     {% else %}
-                        <i class="fa sidebar-social-links" title="{{ entry[0] }}">{{ entry[2] }}</i>
+                        <i class="fas sidebar-social-links" title="{{ entry[0] }}">{{ entry[2] }}</i>
                     {% endif %}
                 {% endfor %}
             </div>
 
+            {% if not SINGLE_PAGE %}
             <div class="container">
                 <form class="pure-form" action="{{ SITEURL }}/search.html">
                     <fieldset>
-                        <input type="text" class="search-query" placeholder="{% trans %}Suche{% endtrans %}" name="q" id="tipue_search_input" aria-label="{% trans %}Suche{% endtrans %}">
+                        <input type="text" class="search-query" placeholder="{% trans %}Search{% endtrans %}" name="q" id="tipue_search_input" aria-label="{% trans %}Search{% endtrans %}">
                     </fieldset>
                 </form>
             </div>
+            {% endif %}
         </div>
     </div>
 
@@ -152,7 +167,9 @@
     %}
         <script src="/{{ ASSET_URL }}" async></script>
     {% endassets %}
+    {% if not SINGLE_PAGE %}
     <script src="/theme/js/unregister_service_worker.js" async></script>
+    {% endif %}
 {% endblock script %}
 
 </body>

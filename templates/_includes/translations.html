@@ -3,7 +3,7 @@
 <span class="languages-in-article">
     {% for translation in article.translations|sort(attribute = 'lang') %}
         <span class="language">
-            <a href="{{ SITEURL }}/{{ translation.url }}"><i class="fa fa-globe"></i> {{ translation.lang }}</a>
+            <a href="{{ SITEURL }}/{{ translation.url }}"><i class="fas fa-globe"></i> {{ translation.lang }}</a>
         </span>
     {% endfor %}
 </span>

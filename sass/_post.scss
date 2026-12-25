@@ -67,10 +67,6 @@
     position:absolute;
 }
 
-blockquote::before {
-    display: none;
-}
-
 .post-content blockquote {
     font: $font-quote;
     font-variant: normal;

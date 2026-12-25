@@ -16,7 +16,7 @@
                 {% endif %}
 
                 {% if article.author|trim|count > 0 %}
-                <address class="post-author">{% trans %}von{% endtrans %} <a href="{{ SITEURL }}/{{ article.author.url }}">{{ article.author }}</a></address>
+                <address class="post-author">{% trans %}by{% endtrans %} <a href="{{ SITEURL }}/{{ article.author.url }}">{{ article.author }}</a></address>
                 {% endif %}
 
                 <time class="post-time" datetime="{{ article.date.isoformat() }}">{{ article.locale_date }}</time>
@@ -24,13 +24,13 @@
                 {% import '_includes/translations.html' as translations with context %}
                 {{ translations.translations_for(article) }}
 
-                {% if article.category|trim|count > 0 %}
+                {% if article.category|trim|count > 0 and not SINGLE_PAGE %}
                 <span class="category category-{{ article.category.slug }}">
                     <a href="{{ SITEURL }}/categories.html#{{ article.category.slug }}-ref">{{ article.category }}</a>
                 </span>
                 {% endif %}
 
-                {% if article.tags and article.tags[0]|trim|count > 0 %}
+                {% if not SINGLE_PAGE and article.tags and article.tags[0]|trim|count > 0 %}
                 <span class="tags-in-article">
                     {% for tag in article.tags|sort %}
                         <span class="tag">

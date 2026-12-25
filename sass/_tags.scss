@@ -30,12 +30,17 @@
     background: #555;
 }
 
+// the colors of the labels do not depend on dark mode and
+// have a contrast of at least 4.5:1
 .category a {
-    color: getColor(bg-main);
+    color: #fff;
 }
 
 .category-code {
     background: #5aba59;
+}
+.category-code a {
+    color: #1a1a1a;
 }
 
 .category-snip {
@@ -43,11 +48,14 @@
 }
 
 .category-tech {
-    background: #4d85d1;
+    background: #3b74c2;
 }
 
 .category-meta {
     background: #e68a00;
+}
+.category-meta a {
+    color: #1a1a1a;
 }
 
 .category-phys {
@@ -55,7 +63,7 @@
 }
 
 .category-misc {
-    background: #777;
+    background: #6f6f6f;
 }
 
 .doi {
@@ -65,5 +73,5 @@
 }
 
 .doi a {
-    color: getColor(bg-main);
+    color: #1a1a1a;
 }

@@ -1,0 +1,36 @@
+// only the icon fonts which are actually used, the classes are defined in
+// static/css/fontawesome.min.css and static/css/academicons.css
+@font-face {
+    font-family: 'Font Awesome 5 Free';
+    src: url('/theme/icons/fa-solid-900.woff2') format('woff2');
+    font-weight: 900;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Font Awesome 5 Brands';
+    src: url('/theme/icons/fa-brands-400.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: block;
+}
+
+@font-face {
+    font-family: 'Academicons';
+    src: url('/theme/icons/academicons.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+    font-display: block;
+}
+
+.fa,
+.fas {
+    font-family: 'Font Awesome 5 Free';
+    font-weight: 900;
+}
+
+.fab {
+    font-family: 'Font Awesome 5 Brands';
+    font-weight: 400;
+}

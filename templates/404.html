@@ -5,22 +5,24 @@
 {% endblock title %}
 
 {% block head_description %}
-{% trans %}Diese Seite existiert nicht auf{% endtrans %} {{ SITENAME|striptags|e }}.
+{% trans %}This page does not exist on{% endtrans %} {{ SITENAME|striptags|e }}.
 {% endblock head_description %}
 
 {% block content %}
-    <h2 class="title">{% trans %}Seite nicht gefunden{% endtrans %}</h2>
+    <h2 class="title">{% trans %}Page not found{% endtrans %}</h2>
 
+    {% if not SINGLE_PAGE %}
     <p class="error-detail">
-    {% trans %}Anscheinend existiert diese Seite nicht. Vielleicht hilft Ihnen die Suche?{% endtrans %}
+    {% trans %}Apparently this page does not exist. Maybe a search will help?{% endtrans %}
     </p>
     <div class="input-append">
         <form class="pure-form" action="{{ SITEURL }}/search.html">
             <fieldset>
-                <input type="text" class="search-query" placeholder="{% trans %}Suche{% endtrans %}" name="q" id="tipue_search_input_404" aria-label="{% trans %}Suche{% endtrans %}">
+                <input type="text" class="search-query" placeholder="{% trans %}Search{% endtrans %}" name="q" id="tipue_search_input_404" aria-label="{% trans %}Search{% endtrans %}">
             </fieldset>
         </form>
     </div>
+    {% endif %}
 
     <div class="center">
         <video poster="/theme/img/404.png" loop autoplay class="center not-found-video">

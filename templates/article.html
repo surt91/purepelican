@@ -26,21 +26,15 @@
     <div class="post-navigation">
         <nav class="pagination">
             {% if article.next_article %}
-                <a href="{{ SITEURL }}/{{ article.next_article.url }}">&larr;&nbsp;{% trans %}Neuer{% endtrans %}</a>
+                <a href="{{ SITEURL }}/{{ article.next_article.url }}">&larr;&nbsp;{% trans %}Newer{% endtrans %}</a>
             {% endif %}
             {% if article.prev_article and article.next_article %}
                 <span class="separatordot">&middot;</span>
             {% endif %}
             {% if article.prev_article %}
-                <a href="{{ SITEURL }}/{{ article.prev_article.url }}">{% trans %}Älter{% endtrans %}&nbsp;&rarr;</a>
+                <a href="{{ SITEURL }}/{{ article.prev_article.url }}">{% trans %}Older{% endtrans %}&nbsp;&rarr;</a>
             {% endif %}
             <br>
         </nav>
     </div>
 {% endblock %}
-
-{% block script %}
-    {{ super() }}
-    {% from '_includes/comments.html' import comments_script with context %}
-    {{ comments_script(article) }}
-{% endblock script %}
