@@ -85,12 +85,12 @@ function show_empty_search() {
 }
 
 function lunr_search(term) {
-  if (typeof tipuesearch === "undefined") {
-    console.error("Tipue search plugin is required");
+  if (typeof search_index === "undefined") {
+    console.error("The plugin search_index is required");
     return;
   }
 
-  const documents = tipuesearch["pages"];
+  const documents = search_index;
 
   const idx = lunr(function () {
     this.ref("id");

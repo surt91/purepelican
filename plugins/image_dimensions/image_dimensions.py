@@ -67,7 +67,6 @@ def add_dimensions_to_tag(tag, settings):
     if image_local is None:
         return tag
 
-    # the information of the original image is saved under the thumbnail
     try:
         img["width"], img["height"] = get_image_size(image_local)
     except (OSError, ValueError, ElementTree.ParseError):

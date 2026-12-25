@@ -7,7 +7,7 @@ from themes.purepelican.settings import *
 ```
 
 This also sets `THEME`, `PLUGIN_PATHS` and further defaults, see [`settings.py`](settings.py).
-The theme expects at least the plugins `theme_assets` and `i18n_subsites` from [`plugins/`](plugins/)
+The theme expects at least the plugin `theme_assets` from [`plugins/`](plugins/) and the package `pelican-i18n-subsites`
 and needs the packages `libsass`, `rjsmin`, `typogrify`, `beautifulsoup4` and `pillow`.
 
 The theme has two variants:
