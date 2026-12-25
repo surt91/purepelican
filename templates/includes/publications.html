@@ -43,7 +43,7 @@
                 <li>
                     <div class="pub-container">
                         <div class="pub-title">{{ publication.title }}</div>
-                        <div class="pub-authors">{{ publication.authors }}{% if publication.alphabetical %} <i class="fas fa-sort-alpha-down" title="authors ordered alphabetically"></i>{% endif %}</div>
+                        <div class="pub-authors">{{ publication.authors }}{% if publication.alphabetical %} <i class="fas fa-sort-alpha-down" title="{% trans %}authors ordered alphabetically{% endtrans %}"></i>{% endif %}</div>
                         <div class="pub-journalref">
                             <span class="pub-journal">{{ publication.journal }}</span>
                             <span class="pub-volume">{{ publication.volume }},</span>
@@ -64,7 +64,7 @@
 
                         {% if publication.supplementary %}
                         <div class="pub-supplementary">
-                            Supplementary:
+                            {% trans %}Supplementary{% endtrans %}:
                             {% for id in publication.supplementary %}
                                 {% set supp = documents[id] %}
                                 <a class="pub-download nowrap"

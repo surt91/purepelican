@@ -19,22 +19,19 @@
     {% include 'includes/icons.html' %}
 
     <meta property="og:site_name" content="{{ SITENAME|striptags|e }}">
-    <meta property="og:article:author" content="{{ AUTHOR }}">
 
     {% if TWITTER_USERNAME %}
         <meta name="twitter:creator" content="@{{ TWITTER_USERNAME }}">
     {% endif %}
-    <meta property="og:type" content="article">
+    <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
 
     {% block meta_tags_in_head %}
-        {% include 'includes/smo_metadata.html' %}
+        <meta property="og:title" content="{{ self.title()|trim }}">
+        <meta name="twitter:title" content="{{ self.title()|trim }}">
 
-        <meta property="og:title" content="{{ self.title() }}">
-        <meta name="twitter:title" content="{{ self.title() }}">
-
-        <meta property="og:description" content="{{ self.head_description() }}">
-        <meta name="twitter:description" content="{{ self.head_description() }}">
+        <meta property="og:description" content="{{ self.head_description()|trim }}">
+        <meta name="twitter:description" content="{{ self.head_description()|trim }}">
 
         <meta property="og:url" content="{{ SITEURL }}">
 
@@ -44,11 +41,12 @@
         {% endif %}
     {% endblock %}
 
-    {% if lang_siteurls %}
+    {# only the landing page does exist in every language #}
+    {% if lang_siteurls and output_file == 'index.html' %}
         {% for lang, url in lang_siteurls.items() %}
-        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/{{ output_file }}" />
+        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/">
         {% endfor %}
-        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/{{ output_file }}" />
+        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/">
     {% endif %}
 
     {% block head_links %}

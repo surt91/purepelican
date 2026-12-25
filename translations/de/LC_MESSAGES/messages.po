@@ -102,11 +102,11 @@ msgstr "Vereinigte Staaten"
 msgid "Contracts for research focused jobs."
 msgstr "Wissenschaftliche Berufe."
 
-msgid "Visiting a reseach facility for at least one month."
-msgstr "Besuche von wissenscahftlichen Einrichtungen über mindestens einen Monat."
+msgid "Visiting a research facility for at least one month."
+msgstr "Besuche von wissenschaftlichen Einrichtungen über mindestens einen Monat."
 
 msgid "Graduation with an academic degree."
-msgstr "Erlangung eines wissenscahftlichen Abschlusses."
+msgstr "Erlangung eines wissenschaftlichen Abschlusses."
 
 msgid "International conferences with parallel sessions."
 msgstr "Internationale Konferenzen mit parallelen Veranstaltungen."
@@ -131,3 +131,12 @@ msgstr "Co-Betreuung eines Master-Studenten"
 
 msgid "authors ordered alphabetically"
 msgstr "Autoren alphabetisch geordnet"
+
+msgid "Supplementary"
+msgstr "Zusatzmaterial"
+
+msgid "Settings"
+msgstr "Einstellungen"
+
+msgid "Data"
+msgstr "Daten"

@@ -6,7 +6,7 @@ ASSET_BUNDLES = (
 
 TIMELINE_CATEGORIES = {
     "work": ("Work", "fa-handshake", "Contracts for research focused jobs."),
-    "visit": ("Research visit", "fa-handshake", "Visiting a reseach facility for at least one month."),
+    "visit": ("Research visit", "fa-handshake", "Visiting a research facility for at least one month."),
     "graduation": ("Graduation", "fa-graduation-cap", "Graduation with an academic degree."),
     "conference": ("Conference", "fa-comments", "International conferences with parallel sessions."),
     "workshop": ("Workshop", "fa-comments", "Small conferences without parallel sessions."),

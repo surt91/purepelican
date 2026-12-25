@@ -82,7 +82,7 @@ msgstr ""
 msgid "Contracts for research focused jobs."
 msgstr ""
 
-msgid "Visiting a reseach facility for at least one month."
+msgid "Visiting a research facility for at least one month."
 msgstr ""
 
 msgid "Graduation with an academic degree."

@@ -25,9 +25,15 @@ function init_language(current) {
         return;
     }
 
+    // only the landing page has a counterpart in every language,
+    // e.g., the 404 page should stay where it is
+    if(window.location.pathname != "/" && window.location.pathname != "/index.html") {
+        return;
+    }
+
     // if local storage is not available, just do nothing
-    // otherwise we might end in an infinite loop
-    if (lsTest === false) {
+    // otherwise the visitor could never switch back to english
+    if (!lsTest()) {
         return;
     }
 
@@ -38,23 +44,21 @@ function init_language(current) {
         return;
     }
 
-    if (lang == "de") {
-        window.location.replace("/de/");
-    } else if (lang=="fr") {
-        window.location.replace("/fr/");
-    } else {
+    if (lang === null) {
         // nothing known saved, guess language
-        var userLang = navigator.language || navigator.userLanguage;
-        if (userLang.substring(0, 1).toLowerCase() == "de") {
-            window.location.replace("/de/");
-        } else if (userLang.substring(0, 1).toLowerCase() == "fr") {
-            window.location.replace("/fr/");
-        } else {
-            // we are already on the default, english page, so do nothing
+        lang = (navigator.language || "").substring(0, 2).toLowerCase();
+    }
+
+    // only switch to languages, which do exist, i.e., which have a button
+    for (let button of document.getElementsByClassName("language-button")) {
+        if (button.dataset.lang == lang) {
+            window.location.replace("/" + lang + "/");
         }
     }
 }
 
 function switch_language(lang) {
-    localStorage.setItem("language", lang);
+    if (lsTest()) {
+        localStorage.setItem("language", lang);
+    }
 }
