@@ -1,90 +1,78 @@
+// The search term comes from the URL and the documents are plain text, therefore
+// everything is inserted as text and never interpreted as HTML.
+function create_element(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (text) {
+    element.textContent = text;
+  }
+  return element;
+}
+
 function lunr_search(term) {
-  if (!tipuesearch) {
+  if (typeof tipuesearch === "undefined") {
     console.error("Tipue search plugin is required");
     return;
   }
 
-  const items = tipuesearch["pages"];
   const documents = tipuesearch["pages"];
-  let counter = 0;
 
-  for (item in documents) {
-    documents[item]["id"] = counter;
-    counter = counter + 1;
-  }
-
-  idx = lunr(function () {
+  const idx = lunr(function () {
     this.ref("id");
     this.field("title");
     this.field("url");
     this.field("text", { boost: 10 });
     this.field("tags");
-    this.use(lunr.multiLanguage('en', 'de'));
+    this.use(lunr.multiLanguage("en", "de"));
 
-    items.forEach(function (doc) {
+    documents.forEach(function (doc, i) {
+      doc["id"] = i;
       this.add(doc);
     }, this);
   });
 
-  if (term && idx && documents) {
-    const resultHeadingRoot = document.getElementById(
-      "lunr-search-result-heading"
+  const heading = create_element("h1", "", result_title_str + " ");
+  heading.append(create_element("span", "lunr-search-term", term));
+  document.getElementById("lunr-search-result-heading").append(heading);
+
+  let results;
+  try {
+    results = idx.search(term);
+  } catch (e) {
+    // the term is not a valid lunr query, e.g., "foo:bar", search for the plain words
+    const words = term.replace(/[:~^+*-]/g, " ").trim();
+    // an empty query would match everything
+    results = words ? idx.search(words) : [];
+  }
+
+  const resultRoot = document.getElementById("lunr-search-result");
+  if (results.length === 0) {
+    const failure = create_element("p", "lunr-result-fail", fail_str + " ");
+    failure.append(create_element("span", "lunr-search-term", term));
+    resultRoot.append(failure);
+    return;
+  }
+
+  results.forEach(function (result) {
+    const doc = documents[result["ref"]];
+
+    const link = create_element("a", "", doc["title"]);
+    link.href = doc["url"];
+    const title = create_element("h4");
+    title.append(link);
+
+    const item = create_element("div", "lunr-search-result-item");
+    item.append(
+      title,
+      create_element("p", "lunr-search-result-item-body", doc["text"].substring(0, 280) + "...")
     );
-    const resultIntro = `
-    <h1>${result_title_str} <span class="lunr-search-term">${term}</span></h1>
-    `;
-
-    resultHeadingRoot.insertAdjacentHTML("beforeend", resultIntro);
-
-    const resultRoot = document.getElementById("lunr-search-result");
-    //put results on the screen.
-    var results = idx.search(term);
-    if (results.length > 0) {
-      //if results
-      for (var i = 0; i < results.length; i++) {
-        var ref = results[i]["ref"];
-        var url = documents[ref]["url"];
-        var title = documents[ref]["title"];
-        var body = documents[ref]["text"].substring(0, 280) + "...";
-
-        const resultItem = `
-          <div class="lunr-search-result-item">
-              <h4>
-                  <a href=${url}>
-                  ${title}
-                  </a>
-               </h4>
-              </a>
-              <p class="lunr-search-result-item-body">${body}
-              </p>
-          </div>
-          `;
-
-        resultRoot.insertAdjacentHTML("beforeend", resultItem);
-      }
-    } else {
-      const resultFailure = `<p class="lunr-result-fail">${fail_str} <span class="lunr-search-term">${term}</span></p>`;
-
-      resultRoot.insertAdjacentHTML("beforeend", resultFailure);
-    }
-  }
-  return false;
+    resultRoot.append(item);
+  });
 }
 
-function getQueryVariable(variable) {
-  var query = window.location.search.substring(1);
-  var vars = query.split("&");
-
-  for (var i = 0; i < vars.length; i++) {
-    var pair = vars[i].split("=");
-
-    if (pair[0] === variable) {
-      return decodeURIComponent(pair[1].replace(/\+/g, "%20"));
-    }
-  }
-}
-
-var searchTerm = getQueryVariable("q");
+const searchTerm = new URLSearchParams(window.location.search).get("q");
 if (searchTerm) {
   lunr_search(searchTerm);
 }

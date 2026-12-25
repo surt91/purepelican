@@ -21,15 +21,15 @@ msgstr ""
 
 #: templates/404.html:8
 msgid "Diese Seite existiert nicht auf"
-msgstr "This site does not exist on"
+msgstr "This page does not exist on"
 
 #: templates/404.html:12
 msgid "Seite nicht gefunden"
-msgstr "Site not found"
+msgstr "Page not found"
 
 #: templates/404.html:14
 msgid "Anscheinend existiert diese Seite nicht. Vielleicht hilft Ihnen die Suche?"
-msgstr "Apparently this site does not exist. Maybe a search will help?"
+msgstr "Apparently this page does not exist. Maybe a search will help?"
 
 #: templates/archives.html:4 templates/archives.html:12
 msgid "Archiv"
@@ -85,3 +85,19 @@ msgstr "All Tags"
 #: templates/tags.html:21
 msgid "Finde einen Tag"
 msgstr "Find a Tag"
+
+#: templates/search.html:8
+msgid "Suchergebnisse"
+msgstr "Search results"
+
+#: templates/category.html:4
+msgid "Kategorie"
+msgstr "Category"
+
+#: templates/tag.html:4
+msgid "Tag"
+msgstr "Tag"
+
+#: templates/author.html:4
+msgid "Beiträge von"
+msgstr "Articles by"

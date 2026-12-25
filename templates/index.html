@@ -1,12 +1,5 @@
 {% extends 'base.html' %}
 
-{% block meta_tags_in_head %}
-    {% if FEATURED_IMAGE %}
-        <meta property="og:image" content="{{FEATURED_IMAGE}}">
-        <meta name="twitter:image" content="{{FEATURED_IMAGE}}">
-    {% endif %}
-{% endblock meta_tags_in_head %}
-
 {% block content %}
     {% import '_includes/post.html' as p with context %}
 
@@ -29,7 +22,7 @@
     <div class="posts">
         {% for article in articles_page.object_list %}
             {# do not show the pinned post twice on one page #}
-            {% if articles_page.number != 1 or (PINNED_POST and article.slug != PINNED_POST) or page_name != "index" %}
+            {% if articles_page.number != 1 or not PINNED_POST or article.slug != PINNED_POST or page_name != "index" %}
                 {{ p.post(article) }}
             {% endif %}
         {% endfor %}

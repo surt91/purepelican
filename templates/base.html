@@ -8,8 +8,8 @@
     <title>{% block title %}{{ SITENAME|striptags|e }}{% endblock %}</title>
     <meta name="description" content="{% block head_description %}{{ SITE_DESCRIPTION|e }}{% endblock %}">
 
-    <meta name="author" content="{{ AUTHOR }}">
-    <meta name="copyright" content="{{ AUTHOR }}">
+    <meta name="author" content="{{ article.author if article else AUTHOR }}">
+    <meta name="copyright" content="{{ article.author if article else AUTHOR }}">
 
     <meta name="theme-color" content="#3d4f5d">
 
@@ -18,24 +18,21 @@
     {% include '_includes/icons.html' %}
 
     <meta property="og:site_name" content="{{ SITENAME|striptags|e }}">
-    <meta property="og:article:author" content="{{ AUTHOR }}">
-
     {% if TWITTER_USERNAME %}
         <meta name="twitter:creator" content="@{{ TWITTER_USERNAME }}">
     {% endif %}
-    <meta property="og:type" content="article">
-    <meta name="twitter:card" content="summary">
 
     {% block meta_tags_in_head %}
-        {% include '_includes/smo_metadata.html' %}
+        <meta property="og:type" content="website">
+        <meta name="twitter:card" content="summary">
 
-        <meta property="og:title" content="{{ self.title() }}">
-        <meta name="twitter:title" content="{{ self.title() }}">
+        <meta property="og:title" content="{{ self.title()|trim }}">
+        <meta name="twitter:title" content="{{ self.title()|trim }}">
 
-        <meta property="og:description" content="{{ self.head_description() }}">
-        <meta name="twitter:description" content="{{ self.head_description() }}">
+        <meta property="og:description" content="{{ self.head_description()|trim }}">
+        <meta name="twitter:description" content="{{ self.head_description()|trim }}">
 
-        <meta property="og:url" content="{{ SITEURL }}">
+        <meta property="og:url" content="{{ SITEURL }}/{{ output_file if output_file != 'index.html' }}">
 
         {% if FEATURED_IMAGE %}
             <meta property="og:image" content="{{ FEATURED_IMAGE }}">
@@ -43,14 +40,19 @@
         {% endif %}
     {% endblock %}
 
-    {% if lang_siteurls %}
-        <link rel="alternate" hreflang="{{ main_lang }}" href="{{ main_siteurl }}/{{ output_file }}" />
-        {% for lang, url in extra_siteurls.items() %}
-        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/{{ output_file }}" />
+    {# only announce pages which do exist in every language: translated articles
+       (translations share the same slug) and the static overview pages, but not,
+       e.g., tags or the later pages of the paginated index #}
+    {% if lang_siteurls and (
+        (article and article.translations)
+        or (not article and output_file in ['index.html', 'tags.html', 'categories.html', 'archives.html'])
+    ) %}
+        {% set path = output_file if output_file != 'index.html' else '' %}
+        {% for lang, url in lang_siteurls.items() %}
+        <link rel="alternate" hreflang="{{ lang }}" href="{{ url }}/{{ path }}">
         {% endfor %}
-        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/{{ output_file }}" />
+        <link rel="alternate" hreflang="x-default" href="{{ main_siteurl }}/{{ path }}">
     {% endif %}
-
 
     {% block head_links %}
         {% assets filters="cssmin", output="css/main.css",
