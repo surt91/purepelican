@@ -23,18 +23,27 @@
     {% import '_includes/post.html' as p with context %}
     {{ p.post(article) }}
 
-    <div class="post-navigation">
-        <nav class="pagination">
+    {% if not SINGLE_PAGE %}
+    <footer class="article-end">
+        {% import '_includes/related.html' as r with context %}
+        {{ r.related_articles(article) }}
+
+        {% if article.next_article or article.prev_article %}
+        <nav class="article-neighbors" aria-label="{% trans %}More Articles{% endtrans %}">
             {% if article.next_article %}
-                <a href="{{ SITEURL }}/{{ article.next_article.url }}">&larr;&nbsp;{% trans %}Newer{% endtrans %}</a>
-            {% endif %}
-            {% if article.prev_article and article.next_article %}
-                <span class="separatordot">&middot;</span>
+            <a class="neighbor-newer" rel="next" href="{{ SITEURL }}/{{ article.next_article.url }}">
+                <span class="neighbor-label">&larr;&nbsp;{% trans %}Newer{% endtrans %}</span>
+                <span class="neighbor-title">{{ article.next_article.title }}</span>
+            </a>
             {% endif %}
             {% if article.prev_article %}
-                <a href="{{ SITEURL }}/{{ article.prev_article.url }}">{% trans %}Older{% endtrans %}&nbsp;&rarr;</a>
+            <a class="neighbor-older" rel="prev" href="{{ SITEURL }}/{{ article.prev_article.url }}">
+                <span class="neighbor-label">{% trans %}Older{% endtrans %}&nbsp;&rarr;</span>
+                <span class="neighbor-title">{{ article.prev_article.title }}</span>
+            </a>
             {% endif %}
-            <br>
         </nav>
-    </div>
+        {% endif %}
+    </footer>
+    {% endif %}
 {% endblock %}

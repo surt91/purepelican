@@ -1,0 +1,41 @@
+{# Up to `limit` articles, which share tags with the given article. A shared tag
+   counts more, if it is rare: "Snake" says more about an article than "Image".
+   The neighbors are skipped, since they are already linked. #}
+{% macro related_articles(article, limit=3) %}
+    {% set weights = {} %}
+    {% for tag, posts in tags %}
+        {% if weights.update({tag.slug: 1 / posts|length}) %}{% endif %}
+    {% endfor %}
+
+    {% set own_tags = (article.tags or [])|map(attribute='slug')|list %}
+    {% set skip = [article.slug] %}
+    {% for neighbor in [article.next_article, article.prev_article] if neighbor %}
+        {% if skip.append(neighbor.slug) %}{% endif %}
+    {% endfor %}
+
+    {% set candidates = [] %}
+    {% for other in articles if other.slug not in skip %}
+        {% set shared = (other.tags or [])|map(attribute='slug')|select('in', own_tags)|list %}
+        {% if shared %}
+            {% set ns = namespace(score=0) %}
+            {% for slug in shared %}
+                {% set ns.score = ns.score + weights.get(slug, 0) %}
+            {% endfor %}
+            {% if candidates.append({'score': ns.score, 'date': other.date, 'article': other}) %}{% endif %}
+        {% endif %}
+    {% endfor %}
+
+    {% if candidates %}
+    <section class="related-articles">
+        <h2>{% trans %}Related Articles{% endtrans %}</h2>
+        <ul class="list-posts">
+            {% for candidate in (candidates|sort(attribute='score,date', reverse=true))[:limit] %}
+            <li>
+                <time datetime="{{ candidate.article.date.isoformat() }}">{{ candidate.article.locale_date }}</time>
+                <a href="{{ SITEURL }}/{{ candidate.article.url }}">{{ candidate.article.title }}{% if candidate.article.subtitle %} <small>{{ candidate.article.subtitle }}</small>{% endif %}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </section>
+    {% endif %}
+{% endmacro %}

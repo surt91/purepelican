@@ -32,6 +32,7 @@ $colors: (
     bg-main: #fff,
     bg-code: #fafafa,
     bg-tag: #ddd,
+    bg-mark: #ffe58a,
 );
 
 $colors-dark: (
@@ -51,6 +52,7 @@ $colors-dark: (
     bg-main: #121212,
     bg-code: #282c34,
     bg-tag: #3e3e3e,
+    bg-mark: #5c4a00,
 );
 
 :root {
@@ -78,6 +80,7 @@ $colors-dark: (
 
 @import 'lists';
 @import 'post';
+@import 'article_end';
 @import 'publications';
 @import 'timeline';
 
@@ -147,6 +150,18 @@ h3 {
 #lunr-search-result-heading {
     font: $font-sectiontitle;
     color: getColor(title);
+}
+
+.lunr-search-result-item mark {
+    background: getColor(bg-mark);
+    color: inherit;
+    border-radius: 2px;
+}
+
+#search-page-input {
+    font: $font-subtitle;
+    width: 100%;
+    max-width: 400px;
 }
 
 .search-query {

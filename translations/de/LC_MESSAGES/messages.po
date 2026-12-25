@@ -203,3 +203,9 @@ msgstr "Diese Seite existiert nicht auf"
 
 msgid "by"
 msgstr "von"
+
+msgid "Related Articles"
+msgstr "Verwandte Beiträge"
+
+msgid "More Articles"
+msgstr "Weitere Beiträge"

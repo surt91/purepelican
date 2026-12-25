@@ -1,0 +1,70 @@
+@import 'functions';
+
+.article-end {
+    border-top: $border-bottom;
+    font: $font-subtitle;
+    padding: 1em 0 2em;
+}
+
+.related-articles h2 {
+    font: $font-sectiontitle;
+    color: getColor(sectiontitle);
+    margin: 0 0 0.3em;
+}
+
+.related-articles ul.list-posts {
+    margin: 0 0 1.5em;
+    padding-left: 0;
+}
+
+// show the whole title, but do not let it flow below the date
+.related-articles ul.list-posts li {
+    display: flex;
+    padding: 0.25em 0;
+    white-space: normal;
+}
+
+.related-articles time {
+    flex: none;
+    color: getColor(subtitle);
+}
+
+.article-neighbors {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1em;
+
+    @media (max-width: $break-smallest) {
+        grid-template-columns: 1fr;
+    }
+
+    a {
+        border: 1px solid getColor(bg-tag);
+        border-radius: 3px;
+        padding: 0.8em 1em;
+        overflow-wrap: anywhere;
+    }
+
+    a:hover,
+    a:focus {
+        border-color: getColor(link);
+        text-decoration: none;
+    }
+}
+
+// stays on the right, even if there is no newer article
+.neighbor-older {
+    grid-column: -2;
+    text-align: right;
+}
+
+.neighbor-label {
+    display: block;
+    color: getColor(subtitle);
+    font-size: 0.9em;
+    margin-bottom: 0.2em;
+}
+
+.neighbor-title {
+    font-weight: bold;
+}
